@@ -1,4 +1,4 @@
-import { modularIndex } from '𝕮⁂𝕮/utils';
+import { createCycler } from '𝕮⁂𝕮/utils';
 
 export type Companthrofacet = 'reader' | 'marks' | 'config';
 export const DEFAULT_COMPANTHROFACET: Companthrofacet = 'reader';
@@ -18,15 +18,12 @@ export const STATION_HANDLES: readonly StationHandle[] = [
   ['config', '⚙ settings'],
 ];
 
+export const { getNext: getNextFacet, cycle: cycleFacet } = createCycler<
+  Companthrofacet,
+  StationHandle
+>(STATION_HANDLES, DEFAULT_COMPANTHROFACET);
+
 export const restation = (
   target: Companthrofacet,
   current: Companthrofacet | null = null,
 ) => (target !== current ? target : getNextFacet(target));
-
-export const cycleFacet = (current: Companthrofacet | null = null) =>
-  current === null ? DEFAULT_COMPANTHROFACET : getNextFacet(current);
-
-export const getNextFacet = (facet: Companthrofacet) => {
-  const i = STATION_HANDLES.findIndex(([f]) => f === facet);
-  return modularIndex(STATION_HANDLES, i + 1)[0];
-};

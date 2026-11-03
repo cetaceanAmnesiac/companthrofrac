@@ -8,9 +8,10 @@ import { cycleExtreme } from '𝕮⁂𝕮/colormarks/extreme';
 import { getKeyActionCode } from '𝕮⁂𝕮/keys/actions';
 import { getKey, isKeyCode } from '𝕮⁂𝕮/keys/key-codes';
 import { patchKeybinder } from '𝕮⁂𝕮/keys/keybinder';
-import { getDefaultAction } from '𝕮⁂𝕮/keys/keymap';
+import { DEFAULT_ACTIONIZER } from '𝕮⁂𝕮/keys/keymap';
 import { getGlyphs, getModifierSet } from '𝕮⁂𝕮/keys/mods';
 import { NAV } from '𝕮⁂𝕮/nav/nav';
+import { calligraph } from '𝕮⁂𝕮/utils';
 
 export type KeyHandlerOptions = {
   onSight: () => void;
@@ -31,8 +32,10 @@ export const createKeyHandler =
     if (modifierSet.size > +mod) return;
 
     const glyphs = getGlyphs(modifierSet);
-    const action = getDefaultAction(`${glyphs}${key}`);
+    const action = DEFAULT_ACTIONIZER(`${glyphs}${key}`);
     const actionCode = action === null ? null : getKeyActionCode(action);
+
+    calligraph({ glyphs, key, action, actionCode });
 
     const WANT_TOAST = false;
     if (WANT_TOAST && actionCode !== null) toast?.(actionCode);

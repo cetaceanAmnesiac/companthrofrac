@@ -16,7 +16,7 @@ export type ActionCode = '*' | '"' | '>' | '-';
 export const ACTION_CODES: readonly ActionCode[] = ['*', '"', '>', '-'];
 
 export type Resolution =
-  | number[] // array of choice indices -- plural in a tie
+  | readonly number[] // array of choice indices -- plural in a tie
   | TagResolution;
 
 // eg '<unknown>' or '<tbd>'

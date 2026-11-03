@@ -1,3 +1,5 @@
+import { type Writable } from '𝕮⁂𝕮/utils';
+
 export type Companthroflag = 'progress-thumb';
 
 export type Haversack<Flag extends string = string> = {
@@ -21,3 +23,16 @@ export const has = <Flag extends string = string>(
   bag: Haversack<Flag>,
   flag: Flag,
 ) => !!bag[flag];
+
+export const sack = <Flag extends string>(
+  ...flags: readonly Flag[]
+): Haversack<Flag> => {
+  type Sack = Writable<Haversack<Flag>>;
+  return flags.reduce<Sack>(
+    (bag, flag) => ((bag[flag] = true), bag),
+    {} as Sack,
+  );
+};
+
+export const haversize = <Flag extends string>(bag: Haversack<Flag>) =>
+  Object.keys(bag).length;

@@ -24,7 +24,7 @@ import {
 import { type Extreme } from '𝕮⁂𝕮/colormarks/extreme';
 import { type WebrowPall } from '𝕮⁂𝕮/colormarks/webrow-pall';
 import Readout from '𝕮⁂𝕮/frame/Readout.svelte';
-import { createKeyHandler } from '𝕮⁂𝕮/keybindings';
+import { createKeyHandler } from '𝕮⁂𝕮/keys/handlers';
 import { connectPrinter, delay, stamp } from '𝕮⁂𝕮/utils';
 import { readBit } from '𝕮⁂𝕮/utils/bitmask';
 import { createPal, justChanged, updatePal } from '𝕮⁂𝕮/utils/palimpsest';
@@ -53,17 +53,6 @@ export default defineContentScript({
       onSight,
       onReveal,
       toast: msg => sendAction({ action: 'toast', msg }),
-      // setFacet: facet =>
-      //   void updateLedger(
-      //     l => l.mark('companthrofacet', facet),
-      //     nosedemon('KEYBOUND'),
-      //   ),
-      // getFacet: () => {
-      //   const l = getLedger();
-      //   return l ? getFacet(l) : DEFAULT_COMPANTHROFACET;
-      // },
-      // setUiMode: mode =>
-      //   void updateLedger(l => l.mark('uiMode', mode), nosedemon('KEYBOUND')),
     });
 
     document.addEventListener('keydown', handleKeydown, { capture: true });

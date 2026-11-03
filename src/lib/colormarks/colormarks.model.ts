@@ -6,7 +6,13 @@ import {
 } from '𝕮⁂𝕮/colormarks/companthrofacet';
 import { DEFAULT_EXTREME, type Extreme } from '𝕮⁂𝕮/colormarks/extreme';
 import { EMPTY_PALL, type WebrowPall } from '𝕮⁂𝕮/colormarks/webrow-pall';
-import { createBottomKeybinder, type Keybinder } from '𝕮⁂𝕮/keys/keybinder';
+import { haversize } from '𝕮⁂𝕮/haversack';
+import {
+  createBottomKeybinder,
+  isBottomKeybinder,
+  reduceKeybinder,
+  type Keybinder,
+} from '𝕮⁂𝕮/keys/keybinder';
 import { type Navigatrix } from '𝕮⁂𝕮/nav/navigatrix';
 import {
   countIndexedFolia,
@@ -93,10 +99,10 @@ export type Colorwrit<Word extends Colorword> = {
 
 // --- game data ---
 
-const reduceArray = <T>(current: T[] | null, incoming: T[]) => [
-  ...(current ?? []),
-  ...incoming,
-];
+const reduceArray = <T>(
+  current: readonly T[] | null,
+  incoming: readonly T[],
+) => [...(current ?? []), ...incoming];
 
 const NEEDS_EYES: BitSelector<Colorword> = stack =>
   ColormarkLedger.hasEyes(stack);
@@ -251,17 +257,17 @@ const COLORWRITS: Colorwrits = {
     gloss: v => `${v} ms`,
   },
 
-  // haversack: {
-  //   bottom: {},
-  //   isBottom: justCheck(v => Object.keys(v).length === 0),
-  //   isApparent: justCheck(v => Object.keys(v).length > 0),
-  //   reducer: (current, incoming) => ({ ...(current ?? {}), ...incoming }),
-  //   gloss: v => `${Object.keys(v).length} ⚐`,
-  // },
-
   keybinder: {
     bottom: createBottomKeybinder(),
-    // TODO: ...
+    isBottom: justCheck(isBottomKeybinder),
+    isApparent: justCheck(
+      ({ keys, actions }) =>
+        true || haversize(keys) + haversize(actions) >= 826,
+    ),
+    reducer: reduceKeybinder,
+    gloss: v =>
+      `${Object.keys(v.keys).length} keys, ${Object.keys(v.actions).length} actions`,
+    // gloss: v => `${Object.keys(v).length} ⚐`,
   },
   showMarginalia: createBooleanWrit(),
 };

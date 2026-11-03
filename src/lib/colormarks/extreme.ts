@@ -1,4 +1,4 @@
-import { modularIndex } from '𝕮⁂𝕮/utils/utils';
+import { createCycler } from '𝕮⁂𝕮/utils';
 
 export type Extreme = 'min' | 'max' | 'pix';
 export const DEFAULT_EXTREME: Extreme = 'min';
@@ -10,10 +10,7 @@ export const EXTREME_HANDLES: readonly ExtremeHandle[] = [
   ['pix', 'Scale to pixel-perfect size'],
 ];
 
-export const cycleExtreme = (current: Extreme | null = null) =>
-  current === null ? DEFAULT_EXTREME : getNextExtreme(current);
-
-export const getNextExtreme = (extreme: Extreme) => {
-  const i = EXTREME_HANDLES.findIndex(([e]) => e === extreme);
-  return modularIndex(EXTREME_HANDLES, i + 1)[0];
-};
+export const { getNext: getNextExtreme, cycle: cycleExtreme } = createCycler<
+  Extreme,
+  ExtremeHandle
+>(EXTREME_HANDLES, DEFAULT_EXTREME);

@@ -29,7 +29,6 @@ export default defineConfig({
 
     host_permissions: ['https://anthrofractal.com/*'],
     permissions: [
-      'activeTab', // TODO: ?
       'sidePanel',
       'storage',
       // NOTE: clipboardRead required for colorstack import, removed for now.

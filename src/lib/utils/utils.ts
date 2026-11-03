@@ -21,6 +21,10 @@ export const calligraph = <T>(v: T, wrapperLabel: string | null = null) =>
 
 export type Pivot<L, R> = [L, undefined] | [undefined, R];
 
+export type Writable<T> = {
+  -readonly [K in keyof T]: T[K];
+};
+
 // unsorted
 
 export type Predicate<T> = (value: T) => boolean;
@@ -34,9 +38,6 @@ export const joinPreds =
   <T>(...ps: Predicate<T>[]): Predicate<T> =>
   (v: T) =>
     ps.some(p => p(v));
-
-export const nTuple = <T>(n: number, fn: (k: number) => T): T[] =>
-  Array.from({ length: n }, (_, k) => fn(k));
 
 export type Reverie<T> = T | (() => T);
 
@@ -77,13 +78,10 @@ export type AnyOtherString = string & {};
 // no-op for IntelliSense -- cf. tailwindCSS.classFunctions
 export const tw = (...classNames: string[]) => classNames.join(' ');
 
-type BaseMatch = { [Key in keyof any]?: string };
+export type BaseMatch = { [Key in keyof any]?: string };
 export const createMatcher =
   <Match extends BaseMatch>(regex: RegExp) =>
   (value: string) =>
     (value.match(regex)?.groups as Match | undefined) ?? null;
 
-export const modularIndex = <T>(items: readonly T[], i: number) => {
-  const count = items.length;
-  return items[((i % count) + count) % count];
-};
+export const modulo = (v: number, m: number) => ((v % m) + m) % m;

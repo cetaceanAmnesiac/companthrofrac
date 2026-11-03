@@ -8,7 +8,6 @@ export default defineBackground({
     browser.commands.onCommand.addListener(handleExtensionCommand);
     onAction(handleCompanthrofrAction);
 
-    // browser.omnibox.setDefaultSuggestion({ description: '' });
     browser.omnibox.onInputChanged.addListener((text, suggest) => {
       suggest([
         ...(/^\d+$/.test(text) ? [createPanelSuggestion(text)] : []),

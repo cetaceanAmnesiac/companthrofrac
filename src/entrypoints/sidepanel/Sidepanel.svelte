@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { onAction, sendAction } from '𝕮⁂𝕮/actions';
   import Banner from '𝕮⁂𝕮/Banner.svelte';
@@ -9,7 +10,7 @@
   import ConfigFacet from '𝕮⁂𝕮/config-facet/ConfigFacet.svelte';
   import Credits from '𝕮⁂𝕮/Credits.svelte';
   import Frame from '𝕮⁂𝕮/frame/Frame.svelte';
-  import { createKeyHandler } from '𝕮⁂𝕮/keybindings';
+  import { createKeyHandler } from '𝕮⁂𝕮/keys/handlers';
   import MarksFacet from '𝕮⁂𝕮/marks-facet/MarksFacet.svelte';
   import AspectRail from '𝕮⁂𝕮/nav/AspectRail.svelte';
   import NavControls from '𝕮⁂𝕮/nav/NavControls.svelte';
@@ -31,20 +32,36 @@
   };
 
   let offsite = $state(false);
-  browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
-    offsite = isOffsite(tab?.url);
-  });
+  let windowId: number | undefined;
 
-  $effect(() => {
-    const onActivated = async ({ tabId }: Browser.tabs.OnActivatedInfo) => {
-      const tab = await browser.tabs.get(tabId);
-      offsite = isOffsite(tab.url);
-    };
-    const onUpdated = (_: number, { url }: Browser.tabs.OnUpdatedInfo) => {
-      if (url !== undefined) offsite = isOffsite(url);
-    };
+  // `tab.url` is undefined for any site not in `host_permissions`,
+  // ie not anthrofractal.com.
+  const gaze = (tab: Browser.tabs.Tab) => void (offsite = isOffsite(tab?.url));
+
+  onMount(() => {
+    type OnActivated = (activeInfo: Browser.tabs.OnActivatedInfo) => void;
+    const onActivated: OnActivated = ({ tabId, windowId: downwindId }) =>
+      void (downwindId === windowId && browser.tabs.get(tabId).then(gaze));
+
+    type OnUpdated = (
+      tabId: number,
+      changeInfo: Browser.tabs.OnUpdatedInfo,
+      tab: Browser.tabs.Tab,
+    ) => void;
+    const onUpdated: OnUpdated = (_, __, tab) =>
+      void (tab.active && tab.windowId === windowId && gaze(tab));
+
     browser.tabs.onActivated.addListener(onActivated);
     browser.tabs.onUpdated.addListener(onUpdated);
+    browser.windows
+      .getCurrent()
+      .then(w =>
+        browser.tabs.query({
+          active: true,
+          windowId: (windowId = w.id),
+        }),
+      )
+      .then(([tab]) => gaze(tab));
     return () => {
       browser.tabs.onActivated.removeListener(onActivated);
       browser.tabs.onUpdated.removeListener(onUpdated);
@@ -55,9 +72,6 @@
     onSight: () => sendAction({ action: 'sight' }),
     onReveal: () => sendAction({ action: 'reveal' }),
     toast,
-    // setFacet: facet => void ledger.mark('companthrofacet', facet),
-    // getFacet: () => facet,
-    // setUiMode: mode => void ledger.mark('uiMode', mode),
   });
 
   $effect(() =>
@@ -68,7 +82,7 @@
   );
 
   const seeWord = (word: Colorword) => toast(`◈ ${word}`);
-  // i'll leave when i'm good and ready!
+  // > I'll leave when I'm good and ready!
 
   $effect(() => watchSightings(newWords => newWords.forEach(seeWord)));
 </script>

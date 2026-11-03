@@ -24,8 +24,11 @@
     "editor.formatOnSave": true,
 
     "editor.unicodeHighlight.allowedCharacters": {
-      "ℳ": true,
-      "ʼ": true
+      "𝓜": true,
+      // "ℳ": true,
+      "ʼ": true,
+      "–": true,
+      "—": true
     },
 
     // "typescript.tsdk": "./node_modules/typescript/lib",
