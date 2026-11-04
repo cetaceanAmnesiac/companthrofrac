@@ -5,7 +5,7 @@ import {
   STATION_FACETS,
 } from '𝕮⁂𝕮/colormarks/companthrofacet';
 import { cycleExtreme } from '𝕮⁂𝕮/colormarks/extreme';
-import { getKeyActionCode } from '𝕮⁂𝕮/keys/actions';
+import { getKeyActionCode } from '𝕮⁂𝕮/keys/key-actions';
 import { getKey, isKeyCode } from '𝕮⁂𝕮/keys/key-codes';
 import { patchKeybinder } from '𝕮⁂𝕮/keys/keybinder';
 import { DEFAULT_ACTIONIZER } from '𝕮⁂𝕮/keys/keymap';

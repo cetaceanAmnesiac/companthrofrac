@@ -10,7 +10,7 @@ import {
   applyUnlocks,
 } from '𝕮⁂𝕮/colormarks/colormarks.unlocks';
 import { LocalStorageKey } from '𝕮⁂𝕮/local-storage';
-import { applyEach, type Transform } from '𝕮⁂𝕮/utils';
+import { applyEach, type Automorphism } from '𝕮⁂𝕮/utils';
 
 export const marksStorage = storage.defineItem<ColormarkStack>(
   LocalStorageKey.MARKS,
@@ -69,7 +69,7 @@ export const watchSightings = (
  * Async read that always resolves. Returns the cached ledger if warm;
  * otherwise loads from storage and calls onCold (e.g. to fire nosedemon).
  */
-export const resolveLedger = async (onCold?: Transform<ColormarkLedger>) => {
+export const resolveLedger = async (onCold?: Automorphism<ColormarkLedger>) => {
   const cached = _ledger;
   if (cached) return cached;
   const ledger = new ColormarkLedger(await marksStorage.getValue());
@@ -84,20 +84,20 @@ export const saveLedger = async (next: ColormarkLedger) => {
 };
 
 export const updateLedger = async (
-  updateFn: Transform<ColormarkLedger>,
-  onCold?: Transform<ColormarkLedger>,
+  updateFn: Automorphism<ColormarkLedger>,
+  onCold?: Automorphism<ColormarkLedger>,
 ) => saveLedger(updateFn(await resolveLedger(onCold)));
 
 export const updateLedgerMaybe = async (
   updateFn: (ledger: ColormarkLedger) => ColormarkLedger | null | undefined,
-  onCold?: Transform<ColormarkLedger>,
+  onCold?: Automorphism<ColormarkLedger>,
 ) => {
   const next = updateFn(await resolveLedger(onCold));
   return !next ? false : saveLedger(next).then(() => true);
 };
 
 export const nosedemon =
-  (msg = 'o hellworld'): Transform<ColormarkLedger> =>
+  (msg = 'o hellworld'): Automorphism<ColormarkLedger> =>
   ledger => {
     void console.warn(`NOSEDEMON: ${msg}`);
     return ledger.reduce('nosedemons', [msg]);

@@ -23,9 +23,9 @@
   const facet = $derived(getFacet(ledger));
   const credited = $derived(ledger.produceBit('credited'));
 
-  const isOffsite = (url?: string) => {
+  const isOffsite = (url = '') => {
     try {
-      return new URL(url ?? '').hostname !== 'anthrofractal.com';
+      return new URL(url).hostname !== 'anthrofractal.com';
     } catch {
       return true;
     }
@@ -36,7 +36,8 @@
 
   // `tab.url` is undefined for any site not in `host_permissions`,
   // ie not anthrofractal.com.
-  const gaze = (tab: Browser.tabs.Tab) => void (offsite = isOffsite(tab?.url));
+  const gaze = (tab: Browser.tabs.Tab): void =>
+    void (offsite = isOffsite(tab?.url));
 
   onMount(() => {
     type OnActivated = (activeInfo: Browser.tabs.OnActivatedInfo) => void;

@@ -1,4 +1,4 @@
-import { type KeyAction } from '𝕮⁂𝕮/keys/actions';
+import { type KeyAction } from '𝕮⁂𝕮/keys/key-actions';
 import { type Key } from '𝕮⁂𝕮/keys/keys';
 import { type Glyphs } from '𝕮⁂𝕮/keys/mods';
 

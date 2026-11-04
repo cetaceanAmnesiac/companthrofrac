@@ -1,7 +1,7 @@
 import {
+  isPunctuation,
   type Digit,
   type Direction,
-  isPunctuation,
   type Key,
   type Letter,
   type Punctuation,

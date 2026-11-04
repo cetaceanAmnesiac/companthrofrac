@@ -63,6 +63,7 @@ export default defineContentScript({
     };
     addPanelClickListener(handleImgClick);
 
+    // TODO: evaluate + remove stamp
     const handlePageshow = async (e: PageTransitionEvent) => {
       void stamp(
         `pageshow persisted=${e.persisted} url=${location.href}`,
@@ -77,6 +78,7 @@ export default defineContentScript({
       }
     };
 
+    // TODO: evaluate + remove stamp
     const handlePagehide = (e: PageTransitionEvent) => {
       void stamp(
         `pagehide persisted=${e.persisted} url=${location.href}`,

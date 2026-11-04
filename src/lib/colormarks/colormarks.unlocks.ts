@@ -11,7 +11,7 @@ import {
 } from '𝕮⁂𝕮/colormarks/colormarks.selectors';
 import { NAV_STEPS, type NavKey } from '𝕮⁂𝕮/nav/navigatrix';
 import { countFoliaBy, type FoliaCounts } from '𝕮⁂𝕮/reader-facet/folia';
-import { type Transform } from '𝕮⁂𝕮/utils';
+import { type Automorphism } from '𝕮⁂𝕮/utils';
 
 type UnlockContext = {
   ledger: ColormarkLedger;
@@ -53,7 +53,7 @@ const UNLOCK_CONDITIONS: SparseColormap<UnlockCondition> = {
   // }) => seen + revealed + (getAcme(ledger) !== null ? 1 : 0) >= 3,
 };
 
-export const applyUnlocks: Transform<ColormarkLedger> = ledger => {
+export const applyUnlocks: Automorphism<ColormarkLedger> = ledger => {
   // compute some stuff once up-front --
   // do not mutate anthrofolia or navigatrix colorwords.
   // realistically these could all be inlined above repeatedly,
@@ -72,7 +72,7 @@ export const applyUnlocks: Transform<ColormarkLedger> = ledger => {
   );
 };
 
-export const applySightings: Transform<ColormarkLedger> = ledger => {
+export const applySightings: Automorphism<ColormarkLedger> = ledger => {
   const seen = ledger.seenMarks();
   return seen.length === 0
     ? ledger

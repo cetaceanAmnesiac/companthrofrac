@@ -4,6 +4,15 @@ import {
   DEFAULT_COMPANTHROFACET,
   type Companthrofacet,
 } from '𝕮⁂𝕮/colormarks/companthrofacet';
+import {
+  createBottomExpandiosity,
+  createDefaultExpandiosity,
+  glossExpandiosity,
+  isApparentExpandiosity,
+  isBottomExpandiosity,
+  reduceExpandiosity,
+  type Expandiosity,
+} from '𝕮⁂𝕮/colormarks/expandiosity';
 import { DEFAULT_EXTREME, type Extreme } from '𝕮⁂𝕮/colormarks/extreme';
 import { EMPTY_PALL, type WebrowPall } from '𝕮⁂𝕮/colormarks/webrow-pall';
 import { haversize } from '𝕮⁂𝕮/haversack';
@@ -56,7 +65,7 @@ export type Colorshapes = {
   panoptic: boolean;
   acme: IndexedPanelId;
   // chroma: IntCanon<RBYG>;
-  expandiosity: SparseColormap<boolean>;
+  expandiosity: Expandiosity;
   sightings: ColorwordSet;
   harrowingWindow: number; // ms
   // haversack: Haversack;
@@ -225,19 +234,12 @@ const COLORWRITS: Colorwrits = {
   // },
 
   expandiosity: {
-    bottom: {},
-    isBottom: justCheck(v => !Object.values(v).some(Boolean)),
-    default: { anthrofolia: true },
-    isApparent: justCheck(v => Object.keys(v).length >= 5),
-    reducer: (current, incoming) =>
-      (Object.entries(incoming) as [Colorword, boolean][]).reduce(
-        (acc, [w, e]) => (e ? (acc[w] = true) : delete acc[w], acc),
-        { ...current },
-      ),
-    gloss: v => {
-      const c = Object.keys(v).length;
-      return c === 0 ? '∅' : `+${c}`;
-    },
+    bottom: createBottomExpandiosity(),
+    isBottom: justCheck(isBottomExpandiosity),
+    default: createDefaultExpandiosity(),
+    isApparent: justCheck(isApparentExpandiosity),
+    reducer: reduceExpandiosity,
+    gloss: glossExpandiosity,
   },
 
   sightings: {

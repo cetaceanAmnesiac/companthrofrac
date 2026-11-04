@@ -50,9 +50,9 @@ export const symDiff = <T>(xs: T[], ys: T[]): [T[], T[]] => {
   return [xs.filter(x => !yset.has(x)), ys.filter(y => !xset.has(y))];
 };
 
-export type Transform<T> = (value: T) => T;
+export type Automorphism<T> = (value: T) => T;
 export const applyEach =
-  <T>(...fns: Transform<T>[]): Transform<T> =>
+  <T>(...fns: Automorphism<T>[]): Automorphism<T> =>
   value =>
     fns.reduce((v, fn) => fn(v), value);
 
