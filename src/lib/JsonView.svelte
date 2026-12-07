@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type SVGAttributes } from 'svelte/elements';
+  import type { SVGAttributes } from 'svelte/elements';
   import { stringify } from '𝕮⁂𝕮/utils';
 
   type PreProps = SVGAttributes<HTMLPreElement>;

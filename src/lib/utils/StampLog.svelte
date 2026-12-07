@@ -41,7 +41,6 @@
 
   .log {
     @apply font-mono text-sm leading-snug;
-    @apply max-h-40 overflow-y-auto;
     @apply flex flex-col gap-px;
     @apply px-4 py-2;
   }

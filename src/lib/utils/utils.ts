@@ -1,4 +1,4 @@
-import { type SVGAttributes } from 'svelte/elements';
+import type { SVGAttributes } from 'svelte/elements';
 
 export const stringify = <T>(value: T, oneLine = false) =>
   JSON.stringify(value, replacer, oneLine ? 0 : 2);

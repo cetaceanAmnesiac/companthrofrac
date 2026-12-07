@@ -912,7 +912,30 @@
     - 1-R :: " I'm no thief!
     - 2-B :: " Sorry! Um... what's your name?
     - 3-G :: * Run away!
-- 254 :: N=R :: RBG -> <tbd> ::
+- 254 :: N=R :: RBG -> 2-B ::
     - 1-R :: " I didn't steal any of this!
     - 2-B :: " I didn't know this was your cave.
     - 3-G :: " What you you mean 'sum' things?
+- 255 :: N=B :: BYG -> 1-B ::
+    - 1-B :: " I'm looking for help.
+    - 2-Y :: " I don't know why I'm here.
+    - 3-G :: " I'm just exploring!
+- 256 :: N=B :: RBG -> 2-B ::
+    - 1-R :: " But you're just stealing from me!
+    - 2-B :: " Okay... as long as I can pick what things.
+    - 3-G :: " No!! * Run for the river!
+- 257 :: N=B :: RB -> 1-R ::
+    - 1-R :: * Give brushy grass, sawaim bones, sparkling powder, and metal slats
+    - 2-B :: * Give rare flower, spiked coral, black powder, and sweet seeds
+- 258 :: N=R :: RB -> 2-B ::
+    - 1-R :: " Actually, I think I need the help of a different Gofi.
+    - 2-B :: " I need to move the black stone in the heat springs.
+- 259 :: N=B :: RBYG -> 2-B ::
+    - 1-R :: " Why can't you get them?
+    - 2-B :: " What tools do you need?
+    - 3-Y :: " I think I can lift the stone with the right help.
+    - 4-G :: " 'Fissed'? What?
+- 260 :: N=B :: RBG -> <tbd> ::
+    - 1-R :: " Uh... are you making a bomb?
+    - 2-B :: " I have some black powder now.
+    - 3-G :: " I'll go find those things!

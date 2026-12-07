@@ -25,7 +25,7 @@ import { type Extreme } from '𝕮⁂𝕮/colormarks/extreme';
 import { type WebrowPall } from '𝕮⁂𝕮/colormarks/webrow-pall';
 import Readout from '𝕮⁂𝕮/frame/Readout.svelte';
 import { createKeyHandler } from '𝕮⁂𝕮/keys/handlers';
-import { connectPrinter, delay, stamp } from '𝕮⁂𝕮/utils';
+import { connectPrinter, delay, stamp, stringify } from '𝕮⁂𝕮/utils';
 import { readBit } from '𝕮⁂𝕮/utils/bitmask';
 import { createPal, justChanged, updatePal } from '𝕮⁂𝕮/utils/palimpsest';
 import { Webrow, WEBROWS } from '𝕮⁂𝕮/webrows';
@@ -63,28 +63,29 @@ export default defineContentScript({
     };
     addPanelClickListener(handleImgClick);
 
-    // TODO: evaluate + remove stamp
-    const handlePageshow = async (e: PageTransitionEvent) => {
-      void stamp(
-        `pageshow persisted=${e.persisted} url=${location.href}`,
-        'debug',
-      );
-      if (e.persisted) {
+    const handlePageshow = async ({ persisted }: PageTransitionEvent) => {
+      if (persisted) {
         const harrowingWindow = getLedger()?.produce('harrowingWindow') ?? 0;
         freezeLedger();
         if (harrowingWindow > 0) await delay(harrowingWindow);
         await warmLedger();
         void onSight();
       }
+
+      false &&
+        void stamp(
+          `pageshow(${stringify({ persisted, url: location.href })})`,
+          'debug',
+        );
     };
 
-    // TODO: evaluate + remove stamp
-    const handlePagehide = (e: PageTransitionEvent) => {
-      void stamp(
-        `pagehide persisted=${e.persisted} url=${location.href}`,
-        'debug',
-      );
-      if (!e.persisted) teardown();
+    const handlePagehide = ({ persisted }: PageTransitionEvent) => {
+      if (!persisted) teardown();
+      false &&
+        void stamp(
+          `pagehide(${stringify({ persisted, url: location.href })})`,
+          'debug',
+        );
     };
 
     window.addEventListener('pageshow', handlePageshow);
