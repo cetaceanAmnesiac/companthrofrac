@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'path';
 import { defineConfig } from 'wxt';
 
-const VERSION = '0.0.1';
+const VERSION = '1.0.260';
 const OMNIBOX_KEYWORD = 'af';
 const USE_VISUALIZER = false;
 
