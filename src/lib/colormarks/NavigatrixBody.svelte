@@ -6,7 +6,7 @@
   const { word }: BodyProps = $props();
 </script>
 
-<div class="flex flex-row gap-3">
+<div class="flex flex-row gap-6">
   <NavigatrixColorlet />
   <Marginalia {word} />
 </div>

@@ -21,15 +21,15 @@
   const HIDDEN_WHEN_ZERO = new Set<NavKey>(['☉', '★', '⊘', '⭯']);
 </script>
 
-{#snippet cell(key: NavKey, countPos: 'above' | 'below')}
+{#snippet cell(key: NavKey, pos: 'above' | 'below')}
   {@const n = nav[key] ?? 0}
   {@const hide = HIDDEN_WHEN_ZERO.has(key) && n === 0}
-  <div class="cell" class:invisible={hide}>
-    {#if countPos === 'above'}
+  <div class="cell {pos}" class:invisible={hide}>
+    {#if pos === 'above'}
       {@render count(n)}
     {/if}
     <span class="key" class:lit={n > 0}>{key}</span>
-    {#if countPos === 'below'}
+    {#if pos === 'below'}
       {@render count(n)}
     {/if}
   </div>
@@ -59,6 +59,14 @@
 
   .cell {
     @apply flex flex-col items-center;
+
+    &.above {
+      @apply justify-end;
+    }
+
+    &.below {
+      @apply justify-start;
+    }
   }
 
   .key {
