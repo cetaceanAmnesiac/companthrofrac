@@ -935,7 +935,11 @@
     - 2-B :: " What tools do you need?
     - 3-Y :: " I think I can lift the stone with the right help.
     - 4-G :: " 'Fissed'? What?
-- 260 :: N=B :: RBG -> <tbd> ::
+- 260 :: N=B :: RBG -> 1-R ::
     - 1-R :: " Uh... are you making a bomb?
     - 2-B :: " I have some black powder now.
     - 3-G :: " I'll go find those things!
+- 261 :: N=R :: RBY -> <tbd> ::
+    - 1-R :: " I'd rather not, actually.
+    - 2-B :: " Uh, they can... blow things up?
+    - 3-Y :: " I don't know how I know that word.
